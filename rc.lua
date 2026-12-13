@@ -53,6 +53,16 @@ ruled.client.connect_signal("request::rules", function()
 		ruled.client.append_rule(rule)
 	end
 end)
+local function block_focus_stealing(c, context, hints)
+	if c.class and c.class:lower():match("obsidian") then
+		if context == "ewmh" or context == "rules" then
+			return false
+		end
+	end
+end
+
+awful.ewmh.add_activate_filter(block_focus_stealing, "ewmh")
+awful.ewmh.add_activate_filter(block_focus_stealing, "rules")
 
 require("main.notification")
 require("module.apprules")
@@ -63,17 +73,17 @@ require("module.autostart")
 
 -- Misc. debugging stuff
 -- function dump(o)
--- 	if type(o) == 'table' then
--- 		local s = '{ '
--- 		for k,v in pairs(o) do
--- 			if type(k) ~= 'number' then k = '"'..k..'"' end
--- 			s = s .. '['..k..'] = ' .. dump(v) .. ','
--- 		end
--- 		return s .. '} '
--- 	else
--- 		return tostring(o)
--- 	end
--- end
+	-- 	if type(o) == 'table' then
+	-- 		local s = '{ '
+	-- 		for k,v in pairs(o) do
+	-- 			if type(k) ~= 'number' then k = '"'..k..'"' end
+	-- 			s = s .. '['..k..'] = ' .. dump(v) .. ','
+	-- 		end
+	-- 		return s .. '} '
+	-- 	else
+	-- 		return tostring(o)
+	-- 	end
+	-- end
 
--- naughty.notify({ title = "Layout:", text = c.keyboard_layout, timeout = 10 })
--- naughty.notify({ title = "Fake Layout:", text = stdout, timeout = 10 })
+	-- naughty.notify({ title = "Layout:", text = c.keyboard_layout, timeout = 10 })
+	-- naughty.notify({ title = "Fake Layout:", text = stdout, timeout = 10 })

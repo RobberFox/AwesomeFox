@@ -55,6 +55,15 @@ local rules = {
 	},
 
 	{
+		rule = { name = "BakkesModInjectorCpp" },
+		properties = {
+			floating = true,
+			width = 640,
+			height = 480,
+		},
+	},
+
+	{
 		rule = { class = "kitty" },
 		properties = { screen = 1, tag = "1-Dev" }
 	},
